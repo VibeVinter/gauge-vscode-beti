@@ -3,7 +3,7 @@
 import { platform } from 'os';
 import * as path from 'path';
 import {
-    CancellationTokenSource, commands, Disposable, OutputChannel, ProgressLocation, Uri,
+    CancellationTokenSource, commands, Disposable, LogOutputChannel, ProgressLocation, Uri,
     window, workspace, WorkspaceConfiguration, WorkspaceFoldersChangeEvent
 } from "vscode";
 import { DynamicFeature, LanguageClient, LanguageClientOptions, RevealOutputChannelOn, ServerOptions } from "vscode-languageclient/node";
@@ -38,7 +38,7 @@ export class GaugeWorkspace extends Disposable {
     private _languageServerRestart: Promise<void> = Promise.resolve();
     private _clientsMap: GaugeProjectClientMap;
     private _clientLanguageMap: Map<string, string> = new Map();
-    private _outputChannel: OutputChannel = window.createOutputChannel('gauge');
+    private _outputChannel: LogOutputChannel = window.createOutputChannel('gauge', { log: true });
     private _launchConfig: WorkspaceConfiguration;
     private _codeLensConfig: WorkspaceConfiguration;
     private _disposable: Disposable;
